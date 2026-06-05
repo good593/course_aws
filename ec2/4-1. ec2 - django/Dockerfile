@@ -16,7 +16,8 @@ WORKDIR /app
 # 환경변수 적용 
 ENV SECRET_KEY 'django-insecure-yq9quc!!j!@^p-(ez^o%sb&-jxnq@z@)@di-unm14wp8smed9h'
 
-COPY run.sh .
-RUN chmod +x run.sh
-CMD ["./run.sh"]
+COPY ./run.sh /app/run.sh
+RUN sed -i 's/\r$//' /app/run.sh \
+    && chmod +x /app/run.sh
+CMD ["/app/run.sh"]
 
